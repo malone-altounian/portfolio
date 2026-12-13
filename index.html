@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Malone Altounian | BTS SIO SISR</title>
+<meta name="description" content="Portfolio de Malone Altounian, BTS SIO option SISR en alternance à la Clinique d'Éguilles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f7fb;--card:#fff;--ink:#0f172a;--mut:#55617a;--line:#e3e7ef;
+  --pri:#1d4ed8;--pri-d:#1e3a8a;--pri-l:#e8efff;--acc:#0d9488;--acc-l:#e0f5f2;
+  --dark:#0b1224;--warn:#9a5b00;--warn-l:#fff5e6;
+  --r:14px;--sh:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+a{color:var(--pri)}
+img,svg{display:block}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:6px}
+
+/* ---------- navigation ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;white-space:nowrap}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--pri);color:#fff;font-style:normal;font-size:15px}
+.logo small{display:block;font-weight:500;font-size:12.5px;color:var(--mut);line-height:1.2}
+.menu{display:flex;align-items:center;gap:2px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.menu>li{position:relative}
+.menu a,.menu button{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font:inherit;font-size:15px;font-weight:600;background:none;border:0;cursor:pointer;white-space:nowrap}
+.menu a:hover,.menu button:hover{background:var(--bg)}
+.menu a.on,.menu button.on{color:var(--pri);background:var(--pri-l)}
+.menu .chev{width:10px;height:10px;transition:transform .2s}
+.drop{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.12);padding:6px;list-style:none;margin:0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.15s}
+.has:hover .drop,.has.open .drop{opacity:1;visibility:visible;transform:none}
+.has.open .chev{transform:rotate(180deg)}
+.drop a{font-weight:500;padding:10px 12px}
+.drop a span{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--ink);position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+@media(max-width:1020px){
+  .burger{display:grid}
+  .menu{position:fixed;inset:68px 0 auto 0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:10px max(4vw,18px) 18px;gap:2px;max-height:calc(100vh - 68px);overflow:auto;display:none}
+  .menu.show{display:flex}
+  .menu a,.menu button{width:100%;min-height:46px}
+  .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 0 14px;display:none}
+  .has.open .drop{display:block}
+}
+
+/* ---------- pages ---------- */
+.page{display:none;animation:in .3s ease}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}}
+.head{background:var(--dark);color:#fff;padding:clamp(44px,6vw,72px) 0 clamp(40px,5vw,60px);position:relative;overflow:hidden}
+.head::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.head .w{position:relative;z-index:1}
+.crumb{font-size:14px;color:#a9b4cc;margin-bottom:14px}
+.crumb a{color:#cdd6ea;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.head h1{font-size:clamp(32px,4.6vw,48px);font-weight:800}
+.head p{color:#c6cfe2;font-size:18px;max-width:46em;margin-top:12px}
+.body{padding:clamp(40px,5vw,64px) 0 clamp(56px,7vw,88px)}
+.sect+.sect{margin-top:clamp(40px,5vw,60px)}
+.sect>h2{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin-bottom:8px}
+.sect>.intro{color:var(--mut);max-width:48em;margin-bottom:22px}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.card h3{font-size:18.5px;font-weight:700;margin-bottom:8px}
+.card p,.card li{color:var(--mut)}
+.card ul,.card ol{margin:8px 0 0;padding-left:20px}
+.card li+li{margin-top:5px}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--pri-l);color:var(--pri);margin-bottom:16px}
+.ico.t{background:var(--acc-l);color:var(--acc)}
+.ico svg{width:24px;height:24px}
+.link{display:block;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.link:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,23,42,.1);border-color:#c9d3e6}
+.more{display:inline-flex;margin-top:14px;font-weight:700;color:var(--pri);font-size:15px}
+.stat b{display:block;font-size:clamp(28px,3.4vw,36px);font-weight:800;color:var(--pri);line-height:1.1}
+.stat span{display:block;color:var(--mut);font-size:14.5px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:13.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink)}
+.cp{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--pri-l);color:var(--pri-d)}
+.todo{margin-top:14px;font-size:14.5px;color:var(--warn);background:var(--warn-l);border:1px dashed #f0c27a;border-radius:10px;padding:10px 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:11px;font:inherit;font-weight:700;font-size:15.5px;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.p{background:var(--pri);color:#fff}.btn.p:hover{background:var(--pri-d)}
+.btn.o{border-color:rgba(255,255,255,.35);color:#fff}.btn.o:hover{background:rgba(255,255,255,.08)}
+.btn.g{border-color:var(--line);color:var(--ink);background:#fff}.btn.g:hover{border-color:#c9d3e6}
+.btn svg{width:18px;height:18px}
+
+/* ---------- accueil ---------- */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 78% 40%,rgba(29,78,216,.45),transparent 70%),radial-gradient(ellipse 40% 50% at 10% 100%,rgba(13,148,136,.25),transparent 70%)}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(56px,8vw,100px);padding-bottom:clamp(56px,8vw,100px)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:6px 14px;color:#dbe3f4}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;margin:20px 0 16px;letter-spacing:-.02em}
+.hero .sub{font-size:clamp(17px,1.8vw,20px);color:#c6cfe2;max-width:32em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.topo{width:100%;height:auto}
+.topo .ln{stroke:rgba(147,180,255,.45);stroke-width:2;fill:none}
+.topo .pk{fill:#7dd3fc;filter:drop-shadow(0 0 4px #38bdf8)}
+.topo text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.topo{max-width:520px}}
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0}
+.strip .stat{padding:24px 18px 24px 0}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tli{position:relative;padding-bottom:22px}
+.tli:last-child{padding-bottom:0}
+.tli::before{content:"";position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--pri)}
+.tli b{display:block}
+.tli small{color:var(--pri);font-weight:700;font-size:13.5px}
+.tli p{color:var(--mut)}
+
+/* ---------- projets ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;align-items:center}
+.filters span{font-weight:600;font-size:14.5px;margin-right:4px}
+.fb{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.fb[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pcard{display:flex;flex-direction:column}
+.pcard .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pcard .id{font-weight:800;font-size:13.5px;color:var(--pri);background:var(--pri-l);border-radius:8px;padding:4px 9px}
+.pcard .pdf{font-size:12.5px;font-weight:700;color:var(--acc);background:var(--acc-l);border-radius:8px;padding:4px 9px}
+.pcard h3{font-size:18px}
+.pcard .chips{margin-top:auto;padding-top:16px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px}
+
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:28px;align-items:start}
+.detail .card+.card{margin-top:18px}
+.detail h2{font-size:21px;font-weight:800;margin-bottom:10px}
+.steps{list-style:none;padding:0;margin:6px 0 0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px;color:var(--mut)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.steps li:last-child{padding-bottom:0}
+.side dl{margin:0}
+.side dt{font-size:13.5px;color:var(--mut);margin-top:14px}
+.side dt:first-child{margin-top:0}
+.side dd{margin:4px 0 0;font-weight:600}
+.side .btn{width:100%;justify-content:center;margin-top:18px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin-top:4px}
+.kv dt{font-weight:700}
+.kv dd{margin:0;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+@media(max-width:900px){.detail{grid-template-columns:1fr}}
+
+.map{background:var(--dark);border-radius:var(--r);padding:clamp(14px,2.5vw,28px);overflow-x:auto}
+.map svg{width:100%;min-width:640px;height:auto}
+.map text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:zoom-in;overflow:hidden;position:relative;box-shadow:var(--sh)}
+.shot img{width:100%;height:auto}
+.shot span{position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:6px 10px}
+dialog#lb{border:0;padding:16px;border-radius:14px;max-width:min(96vw,1400px);width:100%;background:#fff}
+dialog#lb::backdrop{background:rgba(11,18,36,.8)}
+dialog#lb form{display:flex;justify-content:flex-end;margin-bottom:10px}
+dialog#lb img{width:100%;height:auto}
+/* ---------- tableaux ---------- */
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:15px}
+th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center}
+th{background:#f1f4f9;font-weight:700;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafbfe}
+td a{font-weight:700;text-decoration:none}
+.ok{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--acc-l);color:var(--acc);font-weight:800}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px 24px;margin-top:20px}
+.leg div{display:flex;gap:10px;color:var(--mut);font-size:15px}
+.leg b{color:var(--pri);min-width:26px}
+
+.tcs th{vertical-align:bottom}
+.th-s{display:block;font-weight:500;font-size:12px;color:var(--mut);line-height:1.3;margin-top:4px;max-width:120px;margin-inline:auto}
+th:first-child .th-s{margin-inline:0;max-width:none}
+.tcs td:first-child{min-width:300px}
+.tcs td small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.tcs .grp td{background:var(--pri-l);color:var(--pri-d);font-weight:800;text-align:left;font-size:14.5px}
+.tcs .none td{color:var(--mut);font-style:italic}
+.tcs-id{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 24px}
+.tcs-id span{display:block;font-size:13.5px;color:var(--mut)}
+/* ---------- veille ---------- */
+.vt{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;width:max-content;max-width:100%;margin-bottom:24px}
+.vt button{min-height:42px;padding:0 16px;border:0;border-radius:9px;background:none;font:inherit;font-weight:700;font-size:15px;color:var(--mut);cursor:pointer}
+.vt button[aria-selected=true]{background:var(--pri);color:#fff}
+.case{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.case:last-child{border-bottom:0}
+.case time{font-weight:800;color:var(--pri);white-space:nowrap}
+.case p{color:var(--mut)}
+.case b{color:var(--ink)}
+@media(max-width:560px){.case{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- contact ---------- */
+form{display:grid;gap:16px}
+label{font-weight:600;font-size:14.5px;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfd6e4;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--pri-l);border-color:var(--pri)}
+.note{font-size:14px;color:var(--mut)}
+
+footer{background:var(--dark);color:#a9b4cc;font-size:14.5px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+footer a{color:#dbe3f4;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="w">
+    <a class="logo" href="#accueil"><i>MA</i><span>Malone Altounian<small>BTS SIO SISR</small></span></a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#accueil" data-r="accueil">Accueil</a></li>
+      <li><a href="#bts" data-r="bts">BTS SIO</a></li>
+      <li><a href="#a-propos" data-r="a-propos">À propos</a></li>
+      <li><a href="#entreprise" data-r="entreprise">Entreprise</a></li>
+      <li class="has"><button type="button" data-g="projets" aria-expanded="false">Mes projets <svg class="chev" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <ul class="drop">
+          <li><a href="#projets-entreprise" data-r="projets-entreprise">En entreprise<span>Clinique d'Éguilles</span></a></li>
+          <li><a href="#projets-formation" data-r="projets-formation">En formation<span>Labo NMCORP</span></a></li>
+        </ul></li>
+      <li><a href="#tcs" data-r="tcs">TCS</a></li>
+      <li><a href="#certifications" data-r="certifications">Certifications</a></li>
+      <li><a href="#veille" data-r="veille">Veille</a></li>
+      <li><a href="#contact" data-r="contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ================= ACCUEIL ================= -->
+<section class="page" data-page="accueil">
+  <div class="hero">
+    <div class="w">
+      <div>
+        <span class="badge">Alternant en BTS SIO SISR, session 2027</span>
+        <h1>Malone Altounian</h1>
+        <p class="sub">Technicien systèmes et réseaux en alternance à la Clinique d'Éguilles. J'administre les postes, l'environnement Microsoft 365 et le réseau d'un établissement de santé.</p>
+        <div class="acts">
+          <a class="btn p" href="#projets-entreprise">Voir mes projets</a>
+          <a class="btn o" href="#tcs">Tableau de synthèse</a>
+        </div>
+      </div>
+      <svg class="topo" viewBox="0 0 520 380" aria-hidden="true">
+        <path class="ln" id="l1" d="M260 60 L260 170"/>
+        <path class="ln" id="l2" d="M260 170 L110 290"/>
+        <path class="ln" id="l3" d="M260 170 L260 300"/>
+        <path class="ln" id="l4" d="M260 170 L410 290"/>
+        <path class="ln" d="M110 290 L260 300 L410 290" stroke-dasharray="4 6"/>
+        <circle class="pk" r="5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
+        <circle class="pk" r="5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
+        <circle class="pk" r="5"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
+        <circle class="pk" r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle>
+        <g font-size="14" font-weight="700" text-anchor="middle">
+          <rect x="200" y="30" width="120" height="50" rx="12" fill="#1e293b" stroke="#3b82f6"/><text x="260" y="60" fill="#fff">Internet</text>
+          <rect x="185" y="145" width="150" height="52" rx="12" fill="#1d4ed8"/><text x="260" y="168" fill="#fff">Pare-feu</text><text x="260" y="186" fill="#c7d7ff" font-size="12" font-weight="500">pfSense</text>
+          <rect x="40" y="268" width="140" height="56" rx="12" fill="#1e293b" stroke="#334155"/><text x="110" y="292" fill="#fff">Microsoft 365</text><text x="110" y="310" fill="#94a3b8" font-size="12" font-weight="500">Intune, SharePoint</text>
+          <rect x="195" y="275" width="130" height="56" rx="12" fill="#1e293b" stroke="#334155"/><text x="260" y="299" fill="#fff">Serveurs</text><text x="260" y="317" fill="#94a3b8" font-size="12" font-weight="500">AD, DHCP, FOG</text>
+          <rect x="345" y="268" width="140" height="56" rx="12" fill="#1e293b" stroke="#334155"/><text x="415" y="292" fill="#fff">Wi-Fi</text><text x="415" y="310" fill="#94a3b8" font-size="12" font-weight="500">UniFi, Extreme</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="strip"><div class="w">
+    <div class="stat"><b>60</b><span>postes migrés vers Microsoft 365</span></div>
+    <div class="stat"><b>16</b><span>réalisations au tableau de synthèse</span></div>
+    <div class="stat"><b>5</b><span>fiches de procédure en PDF</span></div>
+    <div class="stat"><b>CCNA</b><span>en préparation</span></div>
+  </div></div>
+  <div class="body"><div class="w">
+    <div class="sect">
+      <h2>Explorer le portfolio</h2>
+      <p class="intro">Tout ce qui compte pour l'épreuve E5 : mon entreprise, mes réalisations, la couverture des compétences et ma veille.</p>
+      <div class="grid g3">
+        <a class="card link" href="#entreprise"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M12 8v4M10 10h4"/></svg></div><h3>Mon entreprise</h3><p>La Clinique d'Éguilles, son parc informatique et mes missions d'alternant.</p><span class="more">Découvrir</span></a>
+        <a class="card link" href="#projets-entreprise"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Projets en entreprise</h3><p>Migration de 60 postes vers Microsoft 365, SharePoint, administration M365, support, réseau, impression, sauvegardes.</p><span class="more">Voir les projets</span></a>
+        <a class="card link" href="#projets-formation"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></div><h3>Projets en formation</h3><p>Le labo NMCORP : pfSense et VLAN, Active Directory, GLPI, Zabbix, FOG, DMZ…</p><span class="more">Voir les procédures</span></a>
+        <a class="card link" href="#tcs"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h3>Tableau de synthèse</h3><p>Les six compétences du bloc 1, croisées avec chaque réalisation.</p><span class="more">Consulter</span></a>
+        <a class="card link" href="#veille"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg></div><h3>Veille technologique</h3><p>Les cyberattaques contre les cliniques et les hôpitaux.</p><span class="more">Lire la veille</span></a>
+        <a class="card link" href="#contact"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>Me contacter</h3><p>Une question sur mon parcours ou un projet.</p><span class="more">Écrire</span></a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= BTS ================= -->
+<section class="page" data-page="bts">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / BTS SIO</div><h1>Le BTS SIO</h1><p>Services informatiques aux organisations : un diplôme en deux ans pour devenir technicien en infrastructure ou en développement.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="sect">
+      <h2>Deux options</h2>
+      <p class="intro">Après un tronc commun, chaque étudiant se spécialise. J'ai choisi l'option SISR.</p>
+      <div class="grid g2">
+        <div class="card" style="border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-l)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/></svg></div><h3>SISR, mon option</h3><p>Solutions d'infrastructure, systèmes et réseaux. Concevoir, déployer, sécuriser et maintenir les réseaux, les serveurs et les postes de travail.</p></div>
+        <div class="card"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><h3>SLAM</h3><p>Solutions logicielles et applications métiers. Développer, intégrer et maintenir des applications.</p></div>
+      </div>
+    </div>
+    <div class="sect">
+      <h2>Les épreuves professionnelles</h2>
+      <div class="grid g3">
+        <div class="card"><span class="cp">Ce portfolio</span><h3 style="margin-top:12px">E5 : support et mise à disposition de services informatiques</h3><p>Épreuve orale commune aux deux options, appuyée sur le portfolio et le tableau de synthèse.</p></div>
+        <div class="card"><h3>E6 : administration des systèmes et des réseaux</h3><p>Épreuve pratique et orale propre à l'option SISR.</p></div>
+        <div class="card"><h3>E7 : cybersécurité des services informatiques</h3><p>Épreuve écrite.</p></div>
+      </div>
+    </div>
+    <div class="sect">
+      <h2>Ma formation</h2>
+      <div class="card"><dl class="kv"><dt>Centre</dt><dd>M2S Formation, Vitrolles (13)</dd><dt>Années</dt><dd>2024 à 2027</dd><dt>Rythme</dt><dd>Alternance : 2 jours en formation, 3 jours en entreprise</dd></dl></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= A PROPOS ================= -->
+<section class="page" data-page="a-propos">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / À propos</div><h1>À propos de moi</h1><p>Étudiant en deuxième année de BTS SIO SISR, je veux devenir solide en réseau puis me spécialiser en cybersécurité ou en Microsoft 365.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="grid g2">
+      <div class="card"><h3>Mon objectif</h3><p>Obtenir le CCNA pour consolider mes bases réseau, poursuivre mes études jusqu'au master, puis évoluer vers un poste en cybersécurité ou en administration Microsoft 365.</p></div>
+      <div class="card"><h3>Parcours</h3>
+        <div class="tl" style="margin-top:10px">
+          <div class="tli"><small>2024 à 2027</small><b>BTS SIO option SISR</b><p>M2S Formation, Vitrolles, en alternance</p></div>
+          <div class="tli"><small>Depuis 2026</small><b>Alternant, service informatique</b><p>Clinique d'Éguilles</p></div>
+        </div></div>
+    </div>
+    <div class="sect">
+      <h2>Compétences techniques</h2>
+      <div class="grid g3">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg></div><h3>Réseau et sécurité</h3><div class="chips"><span class="chip">VLAN 802.1Q</span><span class="chip">Routage inter-VLAN</span><span class="chip">pfSense</span><span class="chip">Relais DHCP</span><span class="chip">Switchs Planet</span><span class="chip">Wi-Fi Extreme</span><span class="chip">UniFi</span></div></div>
+        <div class="card"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Systèmes et identités</h3><div class="chips"><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">DHCP, DNS</span><span class="chip">Debian</span><span class="chip">Microsoft 365</span><span class="chip">Intune</span><span class="chip">Autopilot</span><span class="chip">SharePoint</span></div></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8"/></svg></div><h3>Virtualisation et outils</h3><div class="chips"><span class="chip">Proxmox VE</span><span class="chip">FOG (PXE)</span><span class="chip">Podman</span><span class="chip">Kali Linux</span><span class="chip">XiVO</span></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= ENTREPRISE ================= -->
+<section class="page" data-page="entreprise">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / Entreprise</div><h1>Clinique d'Éguilles</h1><p>Mon entreprise d'accueil : un établissement de santé où l'informatique doit rester disponible et sécurisée pour les équipes soignantes.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="grid g4">
+      <div class="card stat"><b>60</b><span>postes de travail</span></div>
+      <div class="card stat"><b>M365</b><span>Teams, Exchange, SharePoint, OneDrive</span></div>
+      <div class="card stat"><b>Intune</b><span>gestion des postes</span></div>
+      <div class="card stat"><b>Planet</b><span>commutateurs</span></div>
+      <div class="card stat"><b>Extreme</b><span>Wi-Fi Extreme Networks</span></div>
+    </div>
+    <div class="sect">
+      <div class="grid g2">
+        <div class="card"><h3>Mes missions</h3><ul>
+          <li>Support aux utilisateurs : incidents et demandes</li>
+          <li>Administration Microsoft 365 : comptes, licences, messagerie, partages, sécurité</li>
+          <li>Déploiement et gestion des postes avec Intune et Autopilot</li>
+          <li>Suivi de l'infrastructure réseau : switchs et Wi-Fi</li></ul></div>
+        <div class="card"><h3>Les enjeux d'un établissement de santé</h3><ul>
+          <li>Continuité des soins : réseau et postes disponibles jour et nuit</li>
+          <li>Confidentialité des données de santé (RGPD, hébergement HDS)</li>
+          <li>Droits d'accès au plus juste pour chaque utilisateur</li></ul></div>
+      </div>
+      <div class="card" style="margin-top:18px"><dl class="kv"><dt>Encadrement</dt><dd>Tuteur : le DSI de la clinique</dd><dt>Environnement</dt><dd>Entièrement Microsoft 365, postes gérés par Intune, ancien stockage sur NAS remplacé par SharePoint</dd></dl></div>
+    </div>
+    <div class="sect"><a class="btn p" href="#projets-entreprise">Voir mes projets en entreprise</a></div>
+  </div></div>
+</section>
+
+<!-- ================= PROJETS ENTREPRISE ================= -->
+<section class="page" data-page="projets-entreprise">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / Mes projets / En entreprise</div><h1>Projets en entreprise</h1><p>Les réalisations menées à la Clinique d'Éguilles. Cliquez sur un projet pour voir le détail.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="filters" data-for="ent"></div>
+    <div class="grid g3" id="list-ent"></div>
+  </div></div>
+</section>
+
+<!-- ================= PROJETS FORMATION ================= -->
+<section class="page" data-page="projets-formation">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / Mes projets / En formation</div><h1>Projets en formation</h1><p>NMCORP, une infrastructure d'entreprise montée en binôme avec Nael Talbi sur le labo PLOT4 de M2S Formation. Elle sert de support aux procédures et à l'épreuve E6.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="sect">
+      <h2>Schéma du labo</h2>
+      <p class="intro">Infrastructure du laboratoire PLOT4 de l'organisation NMCORP (domaine nmcorp.local), réalisée en binôme.</p>
+      <button type="button" class="shot" id="zoom" aria-label="Agrandir le schéma"><img src="docs/schema-nmcorp-plot4.png" alt="Schéma logique de l'infrastructure NMCORP, labo PLOT4 : pfSense, switch Planet GS-4210-8T2S, hôte Proxmox SRVPROX-PLOT4 avec le VLAN 24 serveurs, VLAN 45 utilisateurs, VLAN 35 Wi-Fi invités, réseau d'administration, DMZ Hyper-V et accès distant Tailscale" width="1124" height="786"><span>Cliquer pour agrandir</span></button>
+      <dialog id="lb"><form method="dialog"><button class="btn g" aria-label="Fermer">Fermer</button></form><img src="docs/schema-nmcorp-plot4.png" alt="Schéma NMCORP en grand"></dialog>
+    </div>
+    <div class="sect">
+      <h2>Les réseaux et les serveurs</h2>
+      <p class="intro">Tous les VLAN arrivent sur pfSense par un lien trunk 802.1Q : il assure le routage entre les VLAN, le filtrage et l'accès à Internet par NAT.</p>
+      <div class="grid g4" style="margin-bottom:18px">
+        <div class="card"><span class="cp">VLAN 24</span><h3 style="margin-top:10px">Serveurs</h3><p>192.168.24.0/24, passerelle .254</p></div>
+        <div class="card"><span class="cp">VLAN 45</span><h3 style="margin-top:10px">Utilisateurs</h3><p>192.168.45.0/24, postes des collaborateurs</p></div>
+        <div class="card"><span class="cp">VLAN 35</span><h3 style="margin-top:10px">Wi-Fi invités</h3><p>192.168.35.0/24, borne pilotée par SRV-UNIFI</p></div>
+        <div class="card"><span class="cp">Admin</span><h3 style="margin-top:10px">Administration</h3><p>10.1.5.0/29, gestion de pfSense, du switch et de Proxmox</p></div>
+      </div>
+      <div class="tw"><table style="min-width:600px"><thead><tr><th>Serveur</th><th>Adresse</th><th>Rôle</th><th>Système</th></tr></thead><tbody><tr><td><b>SRV-AD1EX</b></td><td>192.168.24.1</td><td>AD DS, DNS, DHCP</td><td>Windows Server</td></tr><tr><td><b>SRV-AD2</b></td><td>192.168.24.2</td><td>AD DS, DNS secondaire</td><td>Windows Server</td></tr><tr><td><b>SRV-GLPI</b></td><td>192.168.24.3</td><td>Gestion de parc</td><td>Ubuntu Server</td></tr><tr><td><b>SRV-ZABBIX</b></td><td>192.168.24.4</td><td>Supervision (Zabbix 7.0)</td><td>Debian</td></tr><tr><td><b>SRV-ARTICA</b></td><td>192.168.24.5</td><td>Proxy, filtrage web</td><td>Artica</td></tr><tr><td><b>SRV-XIVO</b></td><td>192.168.24.6</td><td>Téléphonie IP</td><td>Debian</td></tr><tr><td><b>SRV-UNIFI</b></td><td>192.168.24.7</td><td>Contrôleur Wi-Fi</td><td>Debian</td></tr><tr><td><b>SRV-FOG</b></td><td>192.168.24.8</td><td>Déploiement d'images (PXE)</td><td>Debian 13</td></tr><tr><td><b>KALI</b></td><td>192.168.24.9</td><td>Tests de sécurité</td><td>Kali Linux</td></tr><tr><td><b>PC-CLIENT</b></td><td>192.168.24.10</td><td>Poste du domaine</td><td>Windows 11</td></tr></tbody></table></div>
+      <p class="note" style="margin-top:12px">Hébergés sur l'hôte Proxmox VE SRVPROX-PLOT4 (192.168.24.253). Accès distant au labo par Tailscale, sans port ouvert sur le réseau de l'école.</p>
+    </div>
+    <div class="sect">
+      <h2>Réalisations en formation</h2>
+      <p class="intro">Les neuf réalisations du tableau de synthèse. Cliquez sur une carte pour voir le détail et, quand elle existe, ouvrir la fiche PDF.</p>
+      <div class="filters" data-for="for"></div>
+      <div class="grid g3" id="list-for"></div>
+    </div>
+    <div class="sect">
+      <h2>Fiches complémentaires</h2>
+      <p class="intro">Deux procédures réalisées sur le labo, hors tableau de synthèse.</p>
+      <div class="grid g3" id="list-plus"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= DETAIL PROJET (rempli par script) ================= -->
+<section class="page" data-page="projet">
+  <div class="head"><div class="w"><div class="crumb" id="d-crumb"></div><h1 id="d-title"></h1><p id="d-sub"></p></div></div>
+  <div class="body"><div class="w">
+    <div class="detail">
+      <div id="d-main"></div>
+      <aside class="card side" id="d-side"></aside>
+    </div>
+    <div class="pn" id="d-pn"></div>
+  </div></div>
+</section>
+
+<!-- ================= TCS ================= -->
+<section class="page" data-page="tcs">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / TCS</div><h1>Tableau de synthèse</h1><p>Le tableau officiel de l'épreuve E5 : chaque réalisation professionnelle et les compétences du bloc 1 qu'elle mobilise. Cliquez sur une réalisation pour l'ouvrir.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="card" style="margin-bottom:18px"><div class="tcs-id">
+      <div><span>Diplôme</span><b>BTS Services informatiques aux organisations, session 2027</b></div>
+      <div><span>Candidat</span><b>ALTOUNIAN Malone</b></div>
+      <div><span>Centre de formation</span><b>M2S Formation, Vitrolles</b></div>
+      <div><span>Option</span><b>SISR</b></div>
+    </div>
+    <a class="btn g" href="docs/TCS_E5_ALTOUNIAN_Malone.pdf" target="_blank" rel="noopener" style="margin-top:18px">Ouvrir le tableau officiel (PDF)</a></div>
+    <div class="tw"><table class="tcs"><thead><tr><th>Réalisation professionnelle<br><span class="th-s">et documents associés</span></th>
+      <th title="Recenser les ressources, gérer les habilitations, la continuité de service et les sauvegardes">C1<span class="th-s">Gérer le patrimoine informatique</span></th>
+      <th title="Collecter, suivre et traiter les demandes système, réseau et applicatives">C2<span class="th-s">Répondre aux incidents et aux demandes</span></th>
+      <th title="Valoriser l'image de l'organisation, référencer ses services, faire évoluer un site web">C3<span class="th-s">Développer la présence en ligne</span></th>
+      <th title="Analyser, planifier, suivre les indicateurs d'un projet">C4<span class="th-s">Travailler en mode projet</span></th>
+      <th title="Tester, déployer un service, accompagner les utilisateurs">C5<span class="th-s">Mettre à disposition un service</span></th>
+      <th title="Environnement d'apprentissage, veille, identité et projet professionnels">C6<span class="th-s">Organiser son développement pro.</span></th></tr></thead>
+      <tbody id="tcs-body"></tbody></table></div>
+    <details class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">Détail des six compétences du bloc 1</summary>
+      <div class="grid g2" style="margin-top:16px">
+        <div><b>C1 Gérer le patrimoine informatique</b><ul><li>Recenser et identifier les ressources numériques</li><li>Exploiter des référentiels, normes et standards</li><li>Mettre en place et vérifier les niveaux d'habilitation</li><li>Vérifier les conditions de la continuité d'un service</li><li>Gérer des sauvegardes</li><li>Vérifier le respect des règles d'utilisation</li></ul></div>
+        <div><b>C2 Répondre aux incidents et aux demandes</b><ul><li>Collecter, suivre et orienter des demandes</li><li>Traiter des demandes concernant les services réseau et système</li><li>Traiter des demandes concernant les applications</li></ul></div>
+        <div><b>C3 Développer la présence en ligne</b><ul><li>Valoriser l'image de l'organisation sur les médias numériques</li><li>Référencer les services en ligne et mesurer leur visibilité</li><li>Participer à l'évolution d'un site web</li></ul></div>
+        <div><b>C4 Travailler en mode projet</b><ul><li>Analyser les objectifs et l'organisation d'un projet</li><li>Planifier les activités</li><li>Évaluer les indicateurs de suivi et analyser les écarts</li></ul></div>
+        <div><b>C5 Mettre à disposition un service informatique</b><ul><li>Réaliser les tests d'intégration et d'acceptation</li><li>Déployer un service</li><li>Accompagner les utilisateurs</li></ul></div>
+        <div><b>C6 Organiser son développement professionnel</b><ul><li>Mettre en place son environnement d'apprentissage</li><li>Mettre en œuvre des outils de veille</li><li>Gérer son identité professionnelle</li><li>Développer son projet professionnel</li></ul></div>
+      </div></details>
+  </div></div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section class="page" data-page="certifications">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / Certifications</div><h1>Certifications</h1><p>Les formations que je prépare en complément du BTS.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="grid g2">
+      <div class="card"><span class="cp">En préparation</span><div class="ico" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg></div><h3>Cisco CCNA</h3><p>Fondamentaux réseau, commutation, routage, VLAN, configuration en ligne de commande. Ma priorité pour consolider mes bases réseau.</p></div>
+      <div class="card"><span class="cp" style="background:var(--acc-l);color:var(--acc)">Prochaines étapes</span><div class="ico t" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>SecNumacadémie (ANSSI) et Atelier RGPD (CNIL)</h3><p>Deux formations en ligne gratuites, utiles en établissement de santé.</p><div class="todo">À retirer si tu ne les fais pas</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= VEILLE ================= -->
+<section class="page" data-page="veille">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / Veille</div><h1>Veille : les cyberattaques contre les établissements de santé</h1><p>Données sensibles, activité qui ne s'arrête jamais, moyens informatiques souvent limités : les cliniques et les hôpitaux sont des cibles de choix. Ce sujet touche directement mon alternance.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="vt" role="tablist" aria-label="Parties de la veille">
+      <button role="tab" aria-selected="true" data-v="v-chiffres">Chiffres clés</button>
+      <button role="tab" aria-selected="false" data-v="v-cas">Cas récents</button>
+      <button role="tab" aria-selected="false" data-v="v-clinique">Pour la clinique</button>
+      <button role="tab" aria-selected="false" data-v="v-methode">Méthode et sources</button>
+    </div>
+    <div id="v-chiffres" class="vp">
+      <div class="grid g3">
+        <div class="card stat"><b>764</b><span>incidents déclarés au CERT Santé en 2025, contre 749 en 2024 et 581 en 2023</span></div>
+        <div class="card stat"><b>53 %</b><span>d'incidents d'origine malveillante en 2025, en hausse de 22 % sur un an</span></div>
+        <div class="card stat"><b>−30 %</b><span>d'incidents liés aux rançongiciels en 2025</span></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Ce que montrent ces chiffres</h3><p>Le rançongiciel recule, mais la menace change de forme : la compromission de comptes devient le premier risque. Les attaquants volent des identifiants pour entrer dans le système d'information et y dérober des données.</p></div>
+    </div>
+    <div id="v-cas" class="vp" hidden>
+      <div class="card">
+        <div class="case"><time>Oct. 2025</time><p><b>Hôpital de Pontarlier (Doubs).</b> Attaque dans la nuit, les équipes reviennent au papier et au stylo.</p></div>
+        <div class="case"><time>Sept. 2025</time><p><b>Hôpitaux publics de trois régions.</b> Intrusion dans des serveurs partagés (Hauts-de-France, Normandie, Pays de la Loire) : données d'identité de patients volées, puis remises en vente en avril 2026.</p></div>
+        <div class="case"><time>Avr. 2026</time><p><b>Clinique Ambroise-Paré de Beuvry.</b> Systèmes d'information critiques perturbés par une cyberattaque.</p></div>
+        <div class="case"><time>Sept. 2026</time><p><b>Hôpital privé de la Loire.</b> La CNIL lui inflige 500 000 € d'amende pour défaut de sécurité des données de ses patients.</p></div>
+      </div>
+    </div>
+    <div id="v-clinique" class="vp" hidden>
+      <div class="grid g2">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3>Protéger les comptes</h3><p>La messagerie est une porte d'entrée majeure. Le MFA et l'accès conditionnel Microsoft 365 sont prioritaires.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Maîtriser les postes</h3><p>Les postes gérés par Intune permettent d'imposer les mises à jour et les règles de sécurité sur tout le parc.</p></div>
+        <div class="card"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3>Sauvegarder hors d'atteinte</h3><p>Des sauvegardes isolées du réseau et une organisation prévue pour travailler en mode dégradé.</p></div>
+        <div class="card"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div><h3>Signaler</h3><p>Un incident se signale au CERT Santé. Une fuite de données personnelles concerne aussi la CNIL.</p></div>
+      </div>
+    </div>
+    <div id="v-methode" class="vp" hidden>
+      <div class="grid g2">
+        <div class="card"><h3>Ma méthode</h3><ol class="steps" style="margin-top:14px"><li>Collecter avec des flux RSS et des alertes</li><li>Vérifier auprès des sources officielles : CERT Santé, ANSSI, CNIL</li><li>Relier chaque fait au terrain de la clinique</li><li>Dater chaque point et le mettre à jour</li></ol></div>
+        <div class="card"><h3>Sources</h3><ul>
+          <li><a href="https://esante.gouv.fr/actualites/cybersecurite-un-niveau-de-menace-qui-s-installe-une-resilience-qui-s-organise" target="_blank" rel="noopener">ANS, Observatoire 2025 du CERT Santé</a></li>
+          <li><a href="https://esante.gouv.fr/etat-de-la-menace-informatique-du-secteur-de-la-sante-par-lanssi" target="_blank" rel="noopener">ANSSI, état de la menace dans la santé</a></li>
+          <li><a href="https://cnil.fr/en/node/168927" target="_blank" rel="noopener">CNIL, sanction de l'Hôpital privé de la Loire</a></li>
+          <li><a href="https://www.lequotidiendumedecin.fr/domaines/informatique/cybercriminalite" target="_blank" rel="noopener">Le Quotidien du médecin, cybercriminalité</a></li></ul>
+          <p class="note" style="margin-top:12px">Mis à jour en novembre 2026.</p></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" data-page="contact">
+  <div class="head"><div class="w"><div class="crumb"><a href="#accueil">Accueil</a> / Contact</div><h1>Contact</h1><p>Une question sur mon parcours ou sur un projet ? Écrivez-moi.</p></div></div>
+  <div class="body"><div class="w">
+    <div class="grid g2">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3>E-mail</h3>
+        <p style="font-size:18px;font-weight:700;color:var(--ink);overflow-wrap:anywhere">malonaltounian@gmail.com</p>
+        <button class="btn g" type="button" id="copy" style="margin-top:14px">Copier l'adresse</button>
+        <p class="note" id="copied" aria-live="polite" style="margin-top:8px"></p>
+        <dl class="kv" style="margin-top:20px"><dt>Secteur</dt><dd>Aix-en-Provence et Marseille</dd></dl>
+      </div>
+      <div class="card">
+        <h3>Envoyer un message</h3>
+        <form id="form" style="margin-top:12px">
+          <label>Votre nom<input name="nom" required autocomplete="name"></label>
+          <label>Objet<input name="objet" required></label>
+          <label>Message<textarea name="msg" required></textarea></label>
+          <button class="btn p" type="submit">Ouvrir dans ma messagerie</button>
+          <p class="note">Le message s'ouvre dans votre logiciel de messagerie, prêt à être envoyé.</p>
+        </form>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer><div class="w"><span>© 2026 Malone Altounian, BTS SIO SISR, M2S Formation</span><span><a href="#accueil">Accueil</a> · <a href="#tcs">TCS</a> · <a href="#contact">Contact</a></span></div></footer>
+
+<script>
+{
+const PDF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 15h6M9 18h4"/></svg>';
+const CN={1:'Gérer le patrimoine informatique',2:'Répondre aux incidents et aux demandes',3:'Développer la présence en ligne',4:'Travailler en mode projet',5:'Mettre à disposition un service',6:'Organiser son développement professionnel'};
+
+const T=(h,c)=>[h,c];
+const ol=a=>'<ol class="steps">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const todo=t=>'<div class="todo">'+t+'</div>';
+const P=[
+ /* ---- formation : ordre du TCS ---- */
+ {id:'tp1',g:'for',t:'Pare-feu pfSense, VLAN 24/35/45 et switch Planet',s:'Réseau segmenté de NMCORP, tous les flux passent par pfSense',c:[1,2,4,5],tools:['pfSense','Switch Planet GS-4210-8T2S','802.1Q'],pdf:'docs/procedure-pfsense.pdf',docs:"Plan d'adressage, captures pfSense et switch",
+  sec:[T('Objectif','<p>Séparer les flux de NMCORP (serveurs, postes, invités Wi-Fi, administration) pour limiter la propagation d\'une attaque, avec pfSense comme passerelle de tous les VLAN.</p>'),
+   T('Pare-feu pfSense',ol(['Interface WAN re0 en DHCP sur le réseau de la salle (192.168.100.0/24)','Interface re1 en trunk 802.1Q vers le port 8 du switch, création des VLAN 24, 35, 45 et du réseau d\'administration','Passerelles : 192.168.24.254 pour le VLAN 24, 10.1.5.1/29 pour l\'administration, NAT sortant vers Internet','Règles de filtrage entre VLAN : accès des postes aux services du VLAN serveurs, isolement des invités'])),
+   T('Switch Planet GS-4210-8T2S',ol(['Adresse de gestion dans le réseau d\'administration, accès par le port 7','Création des VLAN 24, 35 et 45','Port 1 en access VLAN 24 (Proxmox), port 3 en VLAN 45, port 4 en VLAN 35','Port 8 en trunk vers pfSense, ports inutilisés laissés libres'])),
+   T('Tests','<p>Les flux autorisés entre VLAN passent, les autres sont bloqués par pfSense.</p>')]},
+ {id:'tp2',g:'for',t:'Active Directory nmcorp.local',s:'Deux contrôleurs de domaine, DNS, DHCP et GPO',c:[1,2,5],tools:['Windows Server','AD DS','DNS','DHCP','GPO'],docs:'Arborescence AD, étendue DHCP, GPO',
+  sec:[T('Objectif','<p>Centraliser la gestion des utilisateurs et des postes de NMCORP avec un annuaire redondant.</p>'),
+   T('Étapes',ol(['Création des VM SRV-AD1EX (192.168.24.1) et SRV-AD2 (192.168.24.2) sur Proxmox','Promotion de SRV-AD1EX en contrôleur de la nouvelle forêt nmcorp.local, avec DNS et DHCP','Promotion de SRV-AD2 en second contrôleur et DNS secondaire','Étendue DHCP_VLAN24 ; les clients utilisent AD1 puis AD2 comme DNS','Unités d\'organisation, groupes de sécurité, comptes et GPO','Jonction de PC-CLIENT (Windows 11) au domaine'])),
+   T('Tests','<dl class="kv"><dt>DHCP</dt><dd>le poste reçoit une adresse en 192.168.24.0/24, passerelle .254</dd><dt>DNS</dt><dd>les noms nmcorp.local sont résolus (nslookup)</dd><dt>Réplication</dt><dd>sans erreur entre AD1 et AD2 (repadmin)</dd><dt>GPO</dt><dd>appliquées au poste et à l\'utilisateur (gpresult)</dd><dt>Panne</dt><dd>SRV-AD1EX arrêté : SRV-AD2 assure l\'authentification et le DNS</dd></dl>'+todo('À préciser : les GPO créées'))]},
+ {id:'tp3',g:'for',t:'Gestion de parc et ticketing avec GLPI',s:'SRV-GLPI, 192.168.24.3, Ubuntu Server',c:[1,2],tools:['GLPI','Ubuntu Server'],docs:'Inventaire, catégories de tickets',
+  sec:[T('Objectif','<p>Inventorier le parc de NMCORP et suivre les demandes des utilisateurs par tickets.</p>'),T('Réalisation','<ul><li>Serveur GLPI sur Ubuntu Server, dans le VLAN serveurs</li><li>Inventaire du parc</li><li>Catégories de tickets pour classer les demandes</li></ul>'+todo('À compléter : étapes d\'installation, méthode d\'inventaire, captures'))]},
+ {id:'tp4',g:'for',t:'Supervision avec Zabbix 7.0',s:'SRV-ZABBIX, 192.168.24.4, Debian',c:[1,2,5],tools:['Zabbix 7.0','Debian','Agents Zabbix'],docs:'Tableau de bord, hôtes, alertes',
+  sec:[T('Objectif','<p>Détecter une panne (service arrêté, disque plein, serveur injoignable) avant qu\'un utilisateur la signale.</p>'),
+   T('Étapes',ol(['Création de la VM SRV-ZABBIX sur Proxmox, adresse fixe 192.168.24.4','Installation de Zabbix 7.0 : serveur, interface web et base de données','Sécurisation de l\'interface : changement du compte administrateur par défaut','Agents sur les serveurs Windows et Linux, surveillance de pfSense et du switch','Modèles par type d\'hôte et déclencheurs : hôte injoignable, service arrêté, disque faible, charge élevée'])),
+   T('Résultat','<p>L\'état de toute l\'infrastructure se suit depuis un seul tableau de bord.</p>')]},
+ {id:'tp5',g:'for',t:'Proxy et filtrage web avec Artica',s:'SRV-ARTICA, 192.168.24.5',c:[1,5],tools:['Artica'],docs:'Règles de filtrage',
+  sec:[T('Objectif','<p>Contrôler la navigation web des utilisateurs de NMCORP par un proxy filtrant.</p>'),T('Réalisation','<ul><li>Serveur proxy Artica dans le VLAN serveurs</li><li>Règles de filtrage web</li></ul>'+todo('À compléter : règles mises en place, configuration des postes, tests'))]},
+ {id:'tp6',g:'for',t:'Déploiement d\'images par PXE avec FOG',s:'SRV-FOG, 192.168.24.8, Debian 13',c:[1,5],tools:['FOG 1.6','Debian 13','PXE'],pdf:'docs/procedure-fog.pdf',docs:'Image capturée, déploiement',
+  sec:[T('Objectif','<p>Capturer une image de poste et la redéployer automatiquement par le réseau.</p>'),
+   T('Étapes',ol(['Mise à jour de Debian 13 et vérification de l\'adresse fixe','Installation de FOG 1.6 par le script officiel du canal stable, en mode serveur normal','DHCP intégré à FOG désactivé : le DHCP reste sur SRV-AD1EX, pour éviter deux serveurs DHCP','Option 066 du DHCP pointée vers le serveur FOG pour le démarrage PXE','Capture d\'une image de référence puis déploiement']))]},
+ {id:'tp7',g:'for',t:'Téléphonie IP avec XiVO',s:'SRV-XIVO, 192.168.24.6',c:[2,5],tools:['XiVO','Asterisk','Debian'],docs:'Lignes, utilisateurs, tests d\'appels',
+  sec:[T('Objectif','<p>Mettre en place le standard téléphonique de NMCORP.</p>'),T('Étapes',ol(['Installation de XiVO sur Debian','Configuration par l\'assistant web','Création des utilisateurs, des lignes et des contextes d\'appels','Tests d\'appels entre deux postes']))]},
+ {id:'tp8',g:'for',t:'Wi-Fi invités avec contrôleur UniFi',s:'SRV-UNIFI, 192.168.24.7, pilote le VLAN 35',c:[1,5],tools:['UniFi OS Server','Debian 13','Podman'],pdf:'docs/procedure-unifi.pdf',docs:'Configuration du contrôleur',
+  sec:[T('Objectif','<p>Offrir un Wi-Fi invités isolé du réseau interne (VLAN 35, 192.168.35.0/24), géré depuis un contrôleur unique.</p>'),
+   T('Étapes',ol(['Adresse fixe 192.168.24.7 et DNS dans /etc/network/interfaces, installation de SSH','Désactivation du /tmp en mémoire (tmp.mount), requise par l\'installeur','Installation de Podman puis d\'UniFi OS Server 5.1.42, activation du service uosserver','Adoption de la borne, raccordée au port 4 du switch (VLAN 35)']))]},
+ {id:'tp9',g:'for',t:'DMZ Hyper-V : WEB 1, WEB 2 et répartition Zevenet',s:'Serveurs exposés isolés du réseau interne',c:[1,3,4,5],tools:['Hyper-V imbriqué','Zevenet','Serveurs web'],docs:'Schéma DMZ, tests d\'accès web',
+  sec:[T('Objectif','<p>Publier des services web sans exposer le réseau interne de NMCORP.</p>'),
+   T('Architecture','<p>Une VM Hyper-V tourne dans Proxmox (virtualisation imbriquée), reliée au réseau amont par la deuxième carte réseau de l\'hôte. Son vSwitch héberge une DMZ séparée du LAN : deux serveurs web, WEB 1 et WEB 2, et Zevenet qui répartit la charge entre eux.</p>'+todo('À compléter : adressage de la DMZ, tests d\'accès web et de bascule'))]},
+ /* ---- entreprise : ordre du TCS ---- */
+ {id:'pro1',g:'ent',t:'Migration du parc vers le tenant Microsoft 365 de la clinique',s:'60 postes sortis de l\'environnement Colisée, gérés par Intune',c:[1,4,5],tools:['Microsoft 365','Intune','Windows Autopilot','Entra ID','Clé USB bootable'],docs:'Procédure de migration, captures Intune / Entra ID',
+  sec:[T('Contexte','<p>Les 60 postes de la clinique dépendaient de l\'environnement informatique du groupe Colisée. Il fallait les rattacher au tenant Microsoft 365 de la clinique, les gérer avec Intune et conserver les données des utilisateurs.</p>'),
+   T('Contrainte','<p>Aucun compte administrateur local n\'était disponible sur les PC : impossible de récupérer l\'identifiant matériel (hash) depuis la session Windows.</p>'),
+   T('Étapes',ol(['Récupération du hash matériel de chaque poste avec une clé USB bootable','Inscription manuelle des postes dans Intune et Windows Autopilot','Démarrage des postes et enrôlement automatique dans le Microsoft 365 de la clinique','Récupération des données utilisateurs via SharePoint, passerelle avec l\'ancien NAS'])),
+   T('Résultat','<p>60 postes migrés et gérés de façon centralisée dans Intune.</p>'+todo('À compléter : stratégies Intune appliquées, captures anonymisées'))]},
+ {id:'pro2',g:'ent',t:'Bascule des données du NAS vers SharePoint',s:'Centralisation des fichiers partagés dans Microsoft 365',c:[1,4,5],tools:['SharePoint Online','NAS'],docs:'Arborescence SharePoint, matrice des droits, captures',
+  sec:[T('Contexte','<p>Les fichiers partagés étaient stockés sur un NAS local. Ils ont été déplacés vers SharePoint Online pour être accessibles depuis les postes gérés par Intune.</p>'),
+   T('Méthode',ol(['Préparation de l\'espace SharePoint','Copie manuelle par l\'ensemble des salariés, chacun pour ses propres fichiers','Supervision et accompagnement par le service informatique'])),
+   T('Pourquoi cette méthode','<p>Le volume était important. En faisant copier chaque salarié, on évite de recopier des fichiers obsolètes et chacun prend SharePoint en main dès le départ.</p>'+todo('À compléter : arborescence des sites et matrice des droits'))]},
+ {id:'pro3',g:'ent',t:'Administration Microsoft 365',s:'Comptes, licences, Exchange Online, Teams',c:[1,2,5],tools:['Centre d\'administration M365','Exchange Online','Teams','Entra ID'],docs:'Captures du centre d\'administration',
+  sec:[T('Missions','<ul><li>Création et gestion des comptes utilisateurs</li><li>Attribution des licences</li><li>Administration des boîtes Exchange Online</li><li>Administration de Teams</li></ul>'+todo('À compléter : exemples concrets, captures anonymisées'))]},
+ {id:'pro4',g:'ent',t:'Support utilisateurs niveau 1 et 2',s:'Incidents et demandes des équipes de la clinique',c:[2,5],tools:['Microsoft 365','Intune'],docs:'Exemples de demandes traitées',
+  sec:[T('Contexte','<p>Je suis le premier interlocuteur des utilisateurs de la clinique pour leurs incidents et leurs demandes.</p>'+todo('À compléter : deux ou trois cas concrets (problème, diagnostic, solution)'))]},
+ {id:'pro5',g:'ent',t:'Réseau de la clinique : switchs Planet et Wi-Fi Extreme Networks',s:'Suivi et configuration de l\'infrastructure réseau',c:[1,2],tools:['Switchs Planet','Wi-Fi Extreme Networks'],docs:'Captures de configuration',
+  sec:[T('Missions','<ul><li>Suivi des commutateurs Planet</li><li>Suivi du Wi-Fi Extreme Networks</li></ul>'+todo('À compléter : interventions réalisées, captures de configuration'))]},
+ {id:'pro6',g:'ent',t:'Gestion du parc d\'impression',s:'Environ 10 imprimantes',c:[1,2,5],tools:['Imprimantes réseau'],docs:'Liste des imprimantes, déploiement',
+  sec:[T('Missions','<ul><li>Inventaire des imprimantes de la clinique</li><li>Déploiement sur les postes</li><li>Dépannage</li></ul>'+todo('À compléter : méthode de déploiement, exemples de dépannage'))]},
+ {id:'pro7',g:'ent',t:'Gestion des sauvegardes',s:'Suivi des sauvegardes de la clinique',c:[1,2],tools:['Sauvegardes'],docs:'Suivi des sauvegardes',
+  sec:[T('Missions','<ul><li>Suivi régulier des sauvegardes</li></ul>'+todo('À compléter : ce qui est sauvegardé, outil, fréquence, tests de restauration'))]},
+ /* ---- fiches complémentaires, hors TCS ---- */
+ {id:'plus1',g:'plus',t:'Proxmox VE : pools et permissions',s:'Deux environnements cloisonnés, SIO1 et SIO2',c:[],tools:['Proxmox VE'],pdf:'docs/procedure-proxmox-pools.pdf',
+  sec:[T('Objectif','<p>Permettre à chaque groupe de gérer ses propres machines virtuelles sans voir celles des autres.</p>'),
+   T('Étapes',ol(['Création des pools Pool-SIO1 et Pool-SIO2, chacun avec au moins une VM (un pool vide reste invisible aux comptes non root)','Comptes sio1@pve et sio2@pve, rattachés aux groupes @SIO1 et @SIO2','Droits par groupe : PVEVMAdmin sur le pool, PVEDatastoreUser sur les ISO, PVEDatastoreAdmin sur local-lvm, PVEAuditor sur le nœud','Accès réseau limité par pont : vmbr0 pour SIO1, vmbr1 et vmbr2 pour SIO2']))]},
+ {id:'plus2',g:'plus',t:'Kali Linux sur Proxmox',s:'KALI, 192.168.24.9, machine d\'audit du labo',c:[],tools:['Proxmox VE','Kali Linux'],pdf:'docs/procedure-kali.pdf',
+  sec:[T('Configuration','<dl class="kv"><dt>VM</dt><dd>2 vCPU, 4 Gio de mémoire, 40 Gio de disque</dd><dt>Installation</dt><dd>graphique, bureau Xfce, GRUB sur /dev/sda</dd><dt>Usage</dt><dd>uniquement dans le labo, sur les équipements autorisés</dd></dl>'),
+   T('Étapes',ol(['Démarrage de la VM sur l\'ISO Kali vérifiée','Langue, clavier et nom de machine selon le plan de nommage','Partitionnement assisté du disque virtuel','Logiciels, GRUB et contrôles de fin']))]}
+];
+const lab=id=>id.startsWith('plus')?'Fiche':id.replace(/^(tp|pro)(\d+)/,(m,a,b)=>a.toUpperCase()+' '+b);
+const grpOf=p=>p.g==='ent'?'projets-entreprise':'projets-formation';
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const $=s=>document.querySelector(s);
+
+/* listes et filtres */
+const card=p=>`<a class="card link pcard" href="#${p.id}"><div class="top"><span class="id">${lab(p.id)}</span>${p.pdf?'<span class="pdf">Fiche PDF</span>':''}</div><h3>${p.t}</h3><p>${p.s}</p><div class="chips">${p.c.length?p.c.map(n=>`<span class="cp" title="${CN[n]}">C${n}</span>`).join(''):'<span class="chip">Hors TCS</span>'}</div></a>`;
+const lp=document.getElementById('list-plus');if(lp)lp.innerHTML=P.filter(p=>p.g==='plus').map(card).join('');
+document.querySelectorAll('.filters').forEach(f=>{
+  const g=f.dataset.for,list=document.getElementById('list-'+g),items=P.filter(p=>p.g===g);
+  const used=[...new Set(items.flatMap(p=>p.c))].sort();
+  f.innerHTML='<span>Filtrer par compétence :</span><button class="fb" aria-pressed="true" data-c="0">Toutes</button>'+used.map(n=>`<button class="fb" aria-pressed="false" data-c="${n}" title="${CN[n]}">C${n}</button>`).join('');
+  const draw=c=>{const r=items.filter(p=>!c||p.c.includes(c));list.innerHTML=r.length?r.map(card).join(''):'<p class="empty">Aucun projet pour cette compétence.</p>'};
+  f.addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;f.querySelectorAll('.fb').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(+b.dataset.c)});
+  draw(0);
+});
+
+/* TCS */
+const tick=c=>[1,2,3,4,5,6].map(n=>`<td>${c.includes(n)?'<span class="ok" aria-label="oui">✓</span>':''}</td>`).join('');
+const trow=p=>`<tr><td><a href="#${p.id}">${lab(p.id)}, ${p.t}</a><small>${p.docs||''}</small></td>${tick(p.c)}</tr>`;
+const grp=t=>`<tr class="grp"><td colspan="7">${t}</td></tr>`;
+$('#tcs-body').innerHTML=grp('Réalisations en cours de formation')+P.filter(p=>p.g==='for').map(trow).join('')
+ +`<tr><td><a href="#veille">Veille technologique : cyberattaques contre les établissements de santé</a><small>Synthèse de veille, sources</small></td>${tick([6])}</tr>`
+ +grp('Réalisations en milieu professionnel, première année')+'<tr class="none"><td colspan="7">Aucune réalisation présentée</td></tr>'
+ +grp('Réalisations en milieu professionnel, seconde année')+P.filter(p=>p.g==='ent').map(trow).join('');
+
+/* détail */
+const detail=id=>{
+  const p=byId[id],sib=P.filter(x=>x.g===p.g),i=sib.indexOf(p),back=grpOf(p),bl=p.g==='ent'?'En entreprise':'En formation';
+  $('#d-crumb').innerHTML=`<a href="#accueil">Accueil</a> / <a href="#${back}">${bl}</a> / ${lab(p.id)}`;
+  $('#d-title').textContent=p.t;$('#d-sub').textContent=p.s;
+  $('#d-main').innerHTML=p.sec.map(([h,c])=>`<div class="card"><h2>${h}</h2>${c}</div>`).join('');
+  $('#d-side').innerHTML=`<dl><dt>Lieu</dt><dd>${p.g==='ent'?'Clinique d\'Éguilles':'M2S Formation, labo PLOT4 (NMCORP), en binôme'}</dd><dt>Outils</dt><dd><div class="chips" style="margin-top:6px">${p.tools.map(t=>`<span class="chip">${t}</span>`).join('')}</div></dd><dt>Compétences mobilisées</dt><dd>${p.c.length?p.c.map(n=>`<div style="margin-top:6px"><span class="cp">C${n}</span> <span style="font-weight:500;color:var(--mut);font-size:14.5px">${CN[n]}</span></div>`).join(''):'Fiche hors tableau de synthèse'}</dd>${p.docs?`<dt>Documents associés</dt><dd style="font-weight:500;color:var(--mut)">${p.docs}</dd>`:''}</dl>`
+    +(p.pdf?`<a class="btn p" href="${p.pdf}" target="_blank" rel="noopener">${PDF}Ouvrir la fiche PDF</a>`:'');
+  const pv=sib[i-1],nx=sib[i+1];
+  $('#d-pn').innerHTML=(pv?`<a class="btn g" href="#${pv.id}">← ${lab(pv.id)}, ${pv.t}</a>`:`<a class="btn g" href="#${back}">← Retour à la liste</a>`)+(nx?`<a class="btn g" href="#${nx.id}">${lab(nx.id)}, ${nx.t} →</a>`:`<a class="btn g" href="#${back}">Retour à la liste</a>`);
+};
+
+/* routeur */
+const pages=[...document.querySelectorAll('.page')];
+const menu=$('#menu'),burger=$('.burger');
+const route=()=>{
+  let h=location.hash.slice(1)||'accueil';
+  let pg=h,grp=null;
+  if(byId[h]){detail(h);pg='projet';grp='projets'}
+  if(!pages.some(p=>p.dataset.page===pg)){h='accueil';pg='accueil'}
+  if(h.startsWith('projets'))grp='projets';
+  pages.forEach(p=>p.classList.toggle('on',p.dataset.page===pg));
+  document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',!!(a.dataset.r===h||(byId[h]&&a.dataset.r===grpOf(byId[h])))));
+  document.querySelector('[data-g=projets]').classList.toggle('on',grp==='projets');
+  const t={accueil:'Accueil',bts:'BTS SIO','a-propos':'À propos',entreprise:'Entreprise','projets-entreprise':'Projets en entreprise','projets-formation':'Projets en formation',tcs:'Tableau de synthèse',certifications:'Certifications',veille:'Veille',contact:'Contact'};
+  document.title=(byId[h]?byId[h].t:(t[h]||'Accueil'))+' | Malone Altounian, BTS SIO SISR';
+  menu.classList.remove('show');burger.setAttribute('aria-expanded','false');
+  document.querySelectorAll('.has').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
+  window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);
+
+/* menus */
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('show');burger.setAttribute('aria-expanded',o)});
+document.querySelectorAll('.has>button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const li=b.parentElement,o=li.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+document.addEventListener('click',e=>{if(!e.target.closest('.has'))document.querySelectorAll('.has').forEach(x=>x.classList.remove('open'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.has').forEach(x=>x.classList.remove('open'));menu.classList.remove('show')}});
+
+/* veille onglets */
+const vt=[...document.querySelectorAll('.vt button')];
+vt.forEach(b=>b.addEventListener('click',()=>{vt.forEach(x=>{x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.v).hidden=x!==b})}));
+
+/* contact */
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('malonaltounian@gmail.com');$('#copied').textContent='Adresse copiée.'}catch(e){$('#copied').textContent='Copie impossible ici : sélectionnez l\'adresse ci-dessus.'}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:malonaltounian@gmail.com?subject='+encodeURIComponent(d.get('objet'))+'&body='+encodeURIComponent(d.get('msg')+'\n\n'+d.get('nom'))});
+
+const lb=$('#lb');$('#zoom').addEventListener('click',()=>{try{lb.showModal()}catch(e){lb.setAttribute('open','')}});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+route();
+}
+</script>
+</body>
+</html>
